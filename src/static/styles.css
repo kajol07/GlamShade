@@ -1,0 +1,227 @@
+body { font-family: Arial, sans-serif; background:#f5f5f8; color:#222; display:flex; justify-content:center; padding:20px;}
+.container{width:700px}
+h1{text-align:center; color:#6a4c93; font-size:2.5em; margin-bottom:5px;}
+.subtitle{text-align:center; color:#666; font-style:italic; margin-bottom:20px;}
+.mirror{width:100%; background:#000; display:flex; justify-content:center; align-items:center; height:420px; overflow:hidden; border-radius:8px; position:relative;}
+video{transform:scaleX(-1); max-width:100%; height:100%; object-fit:cover;}
+#overlay{transform:scaleX(-1); position:absolute; top:0; left:0; width:100%; height:100%;}
+.controls { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;}
+.controls input{flex:1; min-width:200px; padding:8px;border:1px solid #ccc;border-radius:4px;}
+.controls button{padding:8px 12px; background:#6a4c93; color:white; border:none; border-radius:4px; cursor:pointer;}
+.controls button:hover{background:#5a3e83;}
+.analyze-button{background:#e74c3c !important;}
+.analyze-button:hover{background:#c0392b !important;}
+.track-button{background:#28a745 !important;}
+.track-button:hover{background:#218838 !important;}
+.clear-button{background:#95a5a6 !important;}
+.clear-button:hover{background:#7f8c8d !important;}
+.multi-angle-button{background:#17a2b8 !important;}
+.multi-angle-button:hover{background:#138496 !important;}
+.response{margin-top:10px;padding:10px;background:#fff;border-radius:6px;border:1px solid #ddd;min-height:40px;}
+
+/* Multi-angle section styles (below mirror) */
+.multi-angle-section {
+  margin-top: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  border: 2px solid #007bff;
+  box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+}
+
+.section-content {
+  padding: 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  background: linear-gradient(135deg, #6a4c93, #17a2b8);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-body {
+  padding: 20px;
+}
+
+.progress-bar {
+  background-color: #f0f0f0;
+  border-radius: 20px;
+  height: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #28a745, #20c997);
+  height: 100%;
+  border-radius: 20px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+#progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  color: #333;
+  font-size: 12px;
+}
+
+.angle-instruction {
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.angle-instruction h3 {
+  margin: 0 0 10px 0;
+  color: #17a2b8;
+  font-size: 1.3em;
+}
+
+.angle-instruction p {
+  margin: 0 0 15px 0;
+  font-size: 1.1em;
+  color: #495057;
+}
+
+.angle-instruction ul {
+  text-align: left;
+  display: inline-block;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.angle-instruction li {
+  margin: 5px 0;
+  color: #6c757d;
+}
+
+.section-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.capture-btn {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.capture-btn:hover {
+  background: linear-gradient(135deg, #218838, #1aa085);
+}
+
+.capture-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+.spot-info{background:#fff3cd; border:1px solid #ffeaa7; padding:8px; margin:5px 0; border-radius:4px; font-size:0.9em;}
+.skin-tone-info{background:#e8f4f8; border:1px solid #b8daff; padding:10px; margin:8px 0; border-radius:4px; font-size:0.9em;}
+
+/* Comprehensive analysis styles */
+.comprehensive-analysis {
+  max-height: 500px;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.comprehensive-analysis h3 {
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+}
+
+.comprehensive-analysis h4, .comprehensive-analysis h5 {
+  margin-top: 0;
+  color: #495057;
+}
+
+.session-summary, .skin-analysis, .coverage-map, .concealer-recommendations, .spot-details {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.region-grid {
+  font-size: 0.9em;
+}
+
+.primary-concealer {
+  background-color: rgba(0, 123, 255, 0.05) !important;
+}
+
+.targeted-rec h6 {
+  margin: 0;
+  font-weight: bold;
+}
+
+.application-strategy ol li {
+  line-height: 1.4;
+}
+
+/* Improved concealer cards */
+.concealer-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-left: 4px solid #007bff;
+  transition: transform 0.2s ease;
+}
+
+.concealer-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.realtime-info{background:#e7f3ff; border:1px solid #b3d9ff; padding:10px; margin:8px 0; border-radius:4px; font-size:0.9em; color:#0056b3;}
+.concealer-spot{background:#f8f9fa; border:1px solid #dee2e6; padding:12px; margin:8px 0; border-radius:6px;}
+.spot-header{font-weight:bold; color:#495057; margin-bottom:8px;}
+.color-comparison{background:#f1f3f4; border:1px solid #dadce0; padding:6px; margin:4px 0; border-radius:4px; font-size:0.8em;}
+.ideal-tone{background:#e8f5e8; border:1px solid #c3e6c3; padding:4px; margin:2px 0; border-radius:3px; font-size:0.8em;}
+.concealer-recommendations{background:#fff; border:1px solid #e9ecef; padding:8px; margin:6px 0; border-radius:4px; font-size:0.85em;}
+.concealer-item{margin:4px 0; padding:4px 0;}
+.blending-strategy{background:#fff8e7; border:1px solid #ffeaa7; padding:6px; margin:4px 0; border-radius:4px; font-size:0.8em; color:#856404;}
+.application-tip{background:#d1ecf1; border:1px solid #b8daff; padding:6px; margin:6px 0; border-radius:4px; font-size:0.8em; color:#0c5460;}

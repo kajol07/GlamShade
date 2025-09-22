@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Glamshade - Smart Mirror Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Glamshade</h1>
+    <p class="subtitle">Your Smart Mirror Assistant with AI Face Analysis</p>
+    <div class="mirror">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="overlay" style="position: absolute; pointer-events: none;"></canvas>
+    </div>
+    <div class="controls">
+      <input id="command" type="text" placeholder="Try: 'analyze face', 'time', 'hello', 'glamshade status'" />
+      <button id="send">Send</button>
+      <button id="analyze-btn" class="analyze-button">Analyze Face</button>
+      <button id="track-btn" class="track-button">Start Real-Time Tracking</button>
+      <button id="multi-angle-btn" class="multi-angle-button">Multi-Angle Analysis</button>
+      <button id="clear-btn" class="clear-button">Clear Analysis</button>
+    </div>
+    <div id="response" class="response"></div>
+    
+    <!-- Multi-angle capture section (below mirror) -->
+    <div id="multi-angle-section" class="multi-angle-section" style="display: none;">
+      <div class="section-content">
+        <div class="section-header">
+          <h2 id="angle-title">Multi-Angle Dark Spot Analysis</h2>
+          <button id="close-section" class="close-btn">&times;</button>
+        </div>
+        <div class="section-body">
+          <div id="angle-progress" class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+            <span id="progress-text">0/5 angles captured</span>
+          </div>
+          <div id="angle-instruction" class="angle-instruction">
+            <h3 id="instruction-title">Get Ready</h3>
+            <p id="instruction-text">Prepare for guided multi-angle dark spot detection</p>
+            <ul id="instruction-tips">
+              <li>Ensure good lighting</li>
+              <li>Keep steady positioning</li>
+              <li>Follow angle prompts for spot detection</li>
+            </ul>
+          </div>
+          <div class="section-actions">
+            <button id="capture-angle-btn" class="capture-btn">Start Analysis</button>
+            <button id="cancel-capture-btn" class="cancel-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
